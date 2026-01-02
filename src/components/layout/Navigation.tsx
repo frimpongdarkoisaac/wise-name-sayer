@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 const navLinks = [
   { name: "Home", path: "/" },
   { name: "HTML Guide", path: "/html-guide" },
+  { name: "CSS Guide", path: "/css-guide" },
   { name: "Projects", path: "/projects" },
   { name: "Resources", path: "/resources" },
   { name: "About", path: "/about" },

@@ -10,6 +10,7 @@ import Projects from "./pages/Projects";
 import Resources from "./pages/Resources";
 import Contact from "./pages/Contact";
 import HTMLGuide from "./pages/HTMLGuide";
+import CSSGuide from "./pages/CSSGuide";
 import Terms from "./pages/Terms";
 import NotFound from "./pages/NotFound";
 
@@ -23,12 +24,13 @@ const App = () => (
         <Sonner />
         <BrowserRouter>
           <Routes>
-            <Route path="/" element={<Index />} />
+          <Route path="/" element={<Index />} />
             <Route path="/about" element={<About />} />
             <Route path="/projects" element={<Projects />} />
             <Route path="/resources" element={<Resources />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/html-guide" element={<HTMLGuide />} />
+            <Route path="/css-guide" element={<CSSGuide />} />
             <Route path="/terms" element={<Terms />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
