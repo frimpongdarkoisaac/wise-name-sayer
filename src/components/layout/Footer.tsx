@@ -1,5 +1,17 @@
 import { Link } from "react-router-dom";
-import { Code2, Mail, Instagram, Github, Twitter } from "lucide-react";
+import { Code2, Instagram } from "lucide-react";
+
+// X (Twitter) icon component
+const XIcon = ({ className }: { className?: string }) => (
+  <svg 
+    viewBox="0 0 24 24" 
+    className={className}
+    fill="currentColor"
+    aria-hidden="true"
+  >
+    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+  </svg>
+);
 
 const Footer = () => {
   return (
@@ -70,11 +82,13 @@ const Footer = () => {
             <h3 className="font-semibold mb-4 text-primary">Connect</h3>
             <div className="flex gap-3">
               <a
-                href="mailto:contact@htmlcssblog.com"
+                href="https://x.com"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="p-2 rounded-lg bg-secondary hover:bg-primary/20 hover:text-primary transition-colors"
-                aria-label="Email"
+                aria-label="X (formerly Twitter)"
               >
-                <Mail className="h-5 w-5" />
+                <XIcon className="h-5 w-5" />
               </a>
               <a
                 href="https://instagram.com"
@@ -84,24 +98,6 @@ const Footer = () => {
                 aria-label="Instagram"
               >
                 <Instagram className="h-5 w-5" />
-              </a>
-              <a
-                href="https://github.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 rounded-lg bg-secondary hover:bg-primary/20 hover:text-primary transition-colors"
-                aria-label="GitHub"
-              >
-                <Github className="h-5 w-5" />
-              </a>
-              <a
-                href="https://twitter.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 rounded-lg bg-secondary hover:bg-primary/20 hover:text-primary transition-colors"
-                aria-label="Twitter"
-              >
-                <Twitter className="h-5 w-5" />
               </a>
             </div>
           </div>

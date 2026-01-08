@@ -1,27 +1,19 @@
-import { Target, Heart, Users, Award } from "lucide-react";
+import { Accessibility, Award } from "lucide-react";
 import SEO from "@/components/seo/SEO";
 import Layout from "@/components/layout/Layout";
 
 const values = [
   {
-    icon: Target,
-    title: "Our Mission",
-    description: "To make web development accessible to everyone, regardless of their background or experience level.",
+    number: "1",
+    icon: Accessibility,
+    title: "Accessibility",
+    description: "Making web development knowledge accessible to everyone, regardless of background.",
   },
   {
-    icon: Heart,
-    title: "Passion for Teaching",
-    description: "We believe in breaking down complex concepts into simple, digestible lessons that anyone can follow.",
-  },
-  {
-    icon: Users,
-    title: "Community First",
-    description: "Building a supportive community where learners can grow together and help each other succeed.",
-  },
-  {
+    number: "2",
     icon: Award,
-    title: "Quality Content",
-    description: "Every tutorial is carefully crafted to ensure accuracy, relevance, and practical applicability.",
+    title: "Quality",
+    description: "Providing accurate, up-to-date, and practical information you can trust.",
   },
 ];
 
@@ -30,7 +22,7 @@ const About = () => {
     <Layout>
       <SEO
         title="About Us"
-        description="Learn about HTML+CSS Blog's mission to teach HTML and CSS to beginners. Discover our story, values, and commitment to quality web development education."
+        description="Learn about HTML+CSS Blog's mission to demystify code and make web development accessible to everyone."
         keywords="about us, HTML CSS blog, web development education, learn coding"
       />
 
@@ -38,12 +30,8 @@ const About = () => {
       <section className="py-20 bg-gradient-to-b from-primary/5 to-background">
         <div className="section-container text-center">
           <h1 className="text-4xl sm:text-5xl font-bold mb-6">
-            About <span className="text-primary">HTML+CSS Blog</span>
+            About <span className="text-primary">Us</span>
           </h1>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            We're passionate about helping beginners learn HTML and CSS through practical,
-            hands-on tutorials that build real-world skills.
-          </p>
         </div>
       </section>
 
@@ -51,22 +39,15 @@ const About = () => {
       <section className="py-16">
         <div className="section-container">
           <div className="max-w-3xl mx-auto">
-            <h2 className="text-3xl font-bold mb-6">Our Story</h2>
             <div className="prose prose-lg prose-invert">
-              <p className="text-muted-foreground leading-relaxed mb-4">
-                HTML+CSS Blog started as a simple idea: create a resource that teaches web development
-                the way we wished we had learned it. Too many tutorials are either too complex for
-                beginners or too shallow to be useful.
+              <p className="text-lg text-muted-foreground leading-relaxed mb-6">
+                Welcome to the HTML + CSS Blog. We are dedicated to providing high-quality, accessible resources for anyone looking to start their journey in web development.
               </p>
-              <p className="text-muted-foreground leading-relaxed mb-4">
-                We focus on the fundamentals because we believe that a strong foundation in HTML and
-                CSS is essential for any web developer. Whether you want to build simple websites or
-                eventually learn JavaScript frameworks, understanding the basics is crucial.
+              <p className="text-lg text-muted-foreground leading-relaxed mb-6">
+                Our mission is to demystify code and make the web a more beautiful place, one website at a time. Whether you're a complete beginner or looking to refresh your skills, we have something for you.
               </p>
-              <p className="text-muted-foreground leading-relaxed">
-                Our content is designed to be practical and project-based. We don't just explain
-                concepts—we show you how to apply them in real projects that you can add to your
-                portfolio.
+              <p className="text-lg text-muted-foreground leading-relaxed">
+                We believe that learning to code should be fun, engaging, and practical. That's why our tutorials focus on real-world examples and modern best practices.
               </p>
             </div>
           </div>
@@ -77,16 +58,16 @@ const About = () => {
       <section className="py-16 bg-secondary/30">
         <div className="section-container">
           <h2 className="text-3xl font-bold text-center mb-12">
-            What Drives <span className="text-primary">Us</span>
+            Our <span className="text-primary">Values</span>
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto">
             {values.map((value, index) => (
               <div
                 key={index}
                 className="flex gap-4 p-6 rounded-xl bg-card border border-border"
               >
-                <div className="w-12 h-12 shrink-0 rounded-lg bg-primary/10 flex items-center justify-center">
-                  <value.icon className="h-6 w-6 text-primary" />
+                <div className="w-12 h-12 shrink-0 rounded-lg bg-primary flex items-center justify-center">
+                  <span className="text-primary-foreground font-bold text-xl">{value.number}</span>
                 </div>
                 <div>
                   <h3 className="font-semibold text-lg mb-2">{value.title}</h3>
@@ -94,30 +75,6 @@ const About = () => {
                 </div>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Stats */}
-      <section className="py-16">
-        <div className="section-container">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-            <div>
-              <div className="text-4xl font-bold text-primary mb-2">50+</div>
-              <div className="text-muted-foreground">Tutorials</div>
-            </div>
-            <div>
-              <div className="text-4xl font-bold text-primary mb-2">20+</div>
-              <div className="text-muted-foreground">Projects</div>
-            </div>
-            <div>
-              <div className="text-4xl font-bold text-primary mb-2">10K+</div>
-              <div className="text-muted-foreground">Learners</div>
-            </div>
-            <div>
-              <div className="text-4xl font-bold text-primary mb-2">100%</div>
-              <div className="text-muted-foreground">Free Content</div>
-            </div>
           </div>
         </div>
       </section>
