@@ -15,6 +15,16 @@ import CSSGuide from "./pages/CSSGuide";
 import Terms from "./pages/Terms";
 import NotFound from "./pages/NotFound";
 
+// HTML Topic Pages
+import DocumentStructure from "./pages/topics/html/DocumentStructure";
+import TextTypography from "./pages/topics/html/TextTypography";
+import LinksNavigation from "./pages/topics/html/LinksNavigation";
+import ImagesMedia from "./pages/topics/html/ImagesMedia";
+import Lists from "./pages/topics/html/Lists";
+import Tables from "./pages/topics/html/Tables";
+import Forms from "./pages/topics/html/Forms";
+import SemanticHTML from "./pages/topics/html/SemanticHTML";
+
 const queryClient = new QueryClient();
 
 const App = () => (
@@ -34,6 +44,17 @@ const App = () => (
               <Route path="/html-guide" element={<HTMLGuide />} />
               <Route path="/css-guide" element={<CSSGuide />} />
               <Route path="/terms" element={<Terms />} />
+              
+              {/* HTML Topic Routes */}
+              <Route path="/html/document-structure" element={<DocumentStructure />} />
+              <Route path="/html/text-typography" element={<TextTypography />} />
+              <Route path="/html/links-navigation" element={<LinksNavigation />} />
+              <Route path="/html/images-media" element={<ImagesMedia />} />
+              <Route path="/html/lists" element={<Lists />} />
+              <Route path="/html/tables" element={<Tables />} />
+              <Route path="/html/forms" element={<Forms />} />
+              <Route path="/html/semantic-html" element={<SemanticHTML />} />
+              
               <Route path="*" element={<NotFound />} />
             </Routes>
           </BrowserRouter>

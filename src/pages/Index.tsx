@@ -9,29 +9,33 @@ const features = [
     icon: Code,
     title: "HTML Fundamentals",
     description: "Master the building blocks of every website with semantic HTML5 elements.",
+    path: "/html-guide",
   },
   {
     icon: Palette,
     title: "CSS Styling",
     description: "Learn modern CSS techniques including Flexbox, Grid, and animations.",
+    path: "/css-guide",
   },
   {
     icon: Layers,
     title: "Real Projects",
     description: "Build portfolio-worthy projects like landing pages, forms, and layouts.",
+    path: "/projects",
   },
   {
     icon: Zap,
     title: "Best Practices",
     description: "Write clean, maintainable code following industry standards.",
+    path: "/resources",
   },
 ];
 
 const latestTopics = [
-  { title: "HTML Document Structure", path: "/html-guide", category: "HTML Basics" },
+  { title: "HTML Document Structure", path: "/html/document-structure", category: "HTML Basics" },
+  { title: "CSS Flexbox Mastery", path: "/css-guide", category: "CSS" },
   { title: "Building Responsive Layouts", path: "/projects", category: "Projects" },
-  { title: "CSS Flexbox Mastery", path: "/html-guide", category: "CSS" },
-  { title: "Form Design Patterns", path: "/projects", category: "Projects" },
+  { title: "Form Design Patterns", path: "/html/forms", category: "HTML" },
 ];
 
 const Index = () => {
@@ -51,17 +55,11 @@ const Index = () => {
           name: "HTML+CSS Blog",
           description: "Learn HTML and CSS with tutorials, projects, and guides for beginners.",
           url: "https://htmlcssblog.com",
-          potentialAction: {
-            "@type": "SearchAction",
-            target: "https://htmlcssblog.com/search?q={search_term_string}",
-            "query-input": "required name=search_term_string",
-          },
         })}
       </script>
 
       {/* Hero Section */}
       <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
-        {/* Background Pattern */}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/10 via-background to-background" />
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiMyMjIiIGZpbGwtb3BhY2l0eT0iMC4wNCI+PHBhdGggZD0iTTM2IDM0aDR2MWgtNHYtMXptMC0yaDF2NGgtMXYtNHptLTJ2MWg0di0xaC00em0wIDJoMXY0aC0xdi00eiIvPjwvZz48L2c+PC9zdmc+')] opacity-50" />
 
@@ -153,16 +151,17 @@ const Index = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {features.map((feature, index) => (
-              <div
+              <Link
                 key={index}
+                to={feature.path}
                 className="group p-6 rounded-xl bg-card border border-border hover:border-primary/50 transition-all duration-300 hover:-translate-y-1"
               >
                 <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
                   <feature.icon className="h-6 w-6 text-primary" />
                 </div>
-                <h3 className="font-semibold text-lg mb-2">{feature.title}</h3>
+                <h3 className="font-semibold text-lg mb-2 group-hover:text-primary transition-colors">{feature.title}</h3>
                 <p className="text-muted-foreground text-sm">{feature.description}</p>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
