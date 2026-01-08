@@ -10,48 +10,56 @@ const topics = [
     title: "HTML Document Structure",
     description: "Learn the essential elements that make up every HTML document: DOCTYPE, html, head, and body.",
     concepts: ["DOCTYPE declaration", "html, head, body", "Meta tags", "Title element"],
+    path: "/html/document-structure",
   },
   {
     icon: Type,
     title: "Text & Typography",
     description: "Master headings, paragraphs, and text formatting elements for readable content.",
     concepts: ["Headings h1-h6", "Paragraphs", "Bold & italic", "Line breaks"],
+    path: "/html/text-typography",
   },
   {
     icon: Link2,
     title: "Links & Navigation",
     description: "Create hyperlinks to connect pages and navigate users through your website.",
     concepts: ["Anchor tags", "Relative vs absolute URLs", "Opening in new tabs", "Email links"],
+    path: "/html/links-navigation",
   },
   {
     icon: Image,
     title: "Images & Media",
     description: "Add images, videos, and audio to enhance your web pages visually.",
     concepts: ["img element", "Alt text", "Figure & figcaption", "Responsive images"],
+    path: "/html/images-media",
   },
   {
     icon: List,
     title: "Lists",
     description: "Organize information with ordered, unordered, and description lists.",
     concepts: ["Ordered lists", "Unordered lists", "Nested lists", "Description lists"],
+    path: "/html/lists",
   },
   {
     icon: Table,
     title: "Tables",
     description: "Display tabular data properly with rows, columns, and proper table structure.",
     concepts: ["Table structure", "Headers", "Spanning cells", "Accessibility"],
+    path: "/html/tables",
   },
   {
     icon: FormInput,
     title: "Forms & Input",
     description: "Build interactive forms to collect user data with various input types.",
     concepts: ["Form element", "Input types", "Labels", "Buttons"],
+    path: "/html/forms",
   },
   {
     icon: Layout,
     title: "Semantic HTML",
     description: "Use meaningful elements that describe your content for better SEO and accessibility.",
     concepts: ["header, nav, main", "article, section", "aside, footer", "Accessibility benefits"],
+    path: "/html/semantic-html",
   },
 ];
 
@@ -64,20 +72,6 @@ const HTMLGuide = () => {
         keywords="HTML tutorial, learn HTML, HTML basics, HTML5, HTML elements, HTML tags, web development"
         type="article"
       />
-
-      {/* JSON-LD for Article */}
-      <script type="application/ld+json">
-        {JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Article",
-          headline: "Complete HTML Guide for Beginners",
-          description: "Learn the basics of HTML: structure, tags, attributes, forms, and semantic elements.",
-          author: {
-            "@type": "Organization",
-            name: "HTML+CSS Blog",
-          },
-        })}
-      </script>
 
       {/* Hero */}
       <section className="py-20 bg-gradient-to-b from-primary/5 to-background">
@@ -175,8 +169,9 @@ const HTMLGuide = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {topics.map((topic, index) => (
-              <article
+              <Link
                 key={index}
+                to={topic.path}
                 className="group flex gap-4 p-6 rounded-xl bg-card border border-border hover:border-primary/50 transition-all duration-300"
               >
                 <div className="w-12 h-12 shrink-0 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
@@ -200,7 +195,7 @@ const HTMLGuide = () => {
                     ))}
                   </div>
                 </div>
-              </article>
+              </Link>
             ))}
           </div>
         </div>
