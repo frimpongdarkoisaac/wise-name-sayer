@@ -1,4 +1,4 @@
-import { Mail, Instagram, MessageCircle } from "lucide-react";
+import { Mail, Instagram } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SEO from "@/components/seo/SEO";
 import Layout from "@/components/layout/Layout";
@@ -19,14 +19,6 @@ const contactMethods = [
     value: "@htmlcssblog",
     href: "https://instagram.com/htmlcssblog",
     action: "Follow Us",
-  },
-  {
-    icon: MessageCircle,
-    title: "Join Discord",
-    description: "Connect with other learners and get help from the community.",
-    value: "HTML+CSS Community",
-    href: "#",
-    action: "Join Server",
   },
 ];
 
@@ -55,7 +47,7 @@ const Contact = () => {
       {/* Contact Methods */}
       <section className="py-16">
         <div className="section-container">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto">
             {contactMethods.map((method, index) => (
               <article
                 key={index}
