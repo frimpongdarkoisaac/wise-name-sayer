@@ -3,6 +3,8 @@ import { Link2, ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SEO from "@/components/seo/SEO";
 import LayoutComponent from "@/components/layout/Layout";
+import TopicSidebar from "@/components/guide/TopicSidebar";
+import { htmlTopics } from "@/data/htmlTopics";
 
 const LinksNavigation = () => {
   return (
@@ -37,28 +39,35 @@ const LinksNavigation = () => {
         </div>
       </section>
 
-      {/* Content */}
+      {/* Content with Sidebar */}
       <section className="py-12">
         <div className="section-container">
-          <div className="max-w-4xl mx-auto space-y-12">
+          <div className="flex gap-8">
+            <TopicSidebar 
+              topics={htmlTopics} 
+              guideTitle="HTML Tutorial" 
+              guidePath="/html-guide" 
+            />
             
-            {/* Anchor Element */}
-            <article>
-              <h2 className="text-2xl font-bold mb-4">The Anchor Element</h2>
-              <p className="text-muted-foreground mb-4">
-                The <code className="px-2 py-1 bg-secondary rounded text-primary">&lt;a&gt;</code> (anchor) element 
-                creates hyperlinks. The <code className="px-2 py-1 bg-secondary rounded text-primary">href</code> attribute 
-                specifies the link destination.
-              </p>
-              <div className="bg-card rounded-xl border border-border overflow-hidden">
-                <div className="flex items-center gap-2 px-4 py-3 bg-secondary/50 border-b border-border">
-                  <div className="w-3 h-3 rounded-full bg-red-500/80" />
-                  <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
-                  <div className="w-3 h-3 rounded-full bg-green-500/80" />
-                  <span className="text-xs text-muted-foreground ml-2">links.html</span>
-                </div>
-                <pre className="p-6 text-sm overflow-x-auto">
-                  <code className="font-mono text-foreground">{`<!-- Basic link -->
+            <div className="flex-1 max-w-4xl space-y-12">
+              
+              {/* Anchor Element */}
+              <article>
+                <h2 className="text-2xl font-bold mb-4">The Anchor Element</h2>
+                <p className="text-muted-foreground mb-4">
+                  The <code className="px-2 py-1 bg-secondary rounded text-primary">&lt;a&gt;</code> (anchor) element 
+                  creates hyperlinks. The <code className="px-2 py-1 bg-secondary rounded text-primary">href</code> attribute 
+                  specifies the link destination.
+                </p>
+                <div className="bg-card rounded-xl border border-border overflow-hidden">
+                  <div className="flex items-center gap-2 px-4 py-3 bg-secondary/50 border-b border-border">
+                    <div className="w-3 h-3 rounded-full bg-red-500/80" />
+                    <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
+                    <div className="w-3 h-3 rounded-full bg-green-500/80" />
+                    <span className="text-xs text-muted-foreground ml-2">links.html</span>
+                  </div>
+                  <pre className="p-6 text-sm overflow-x-auto">
+                    <code className="font-mono text-foreground">{`<!-- Basic link -->
 <a href="https://example.com">Visit Example</a>
 
 <!-- Link to local page -->
@@ -66,47 +75,47 @@ const LinksNavigation = () => {
 
 <!-- Link to section on same page -->
 <a href="#contact">Contact Section</a>`}</code>
-                </pre>
-              </div>
-            </article>
+                  </pre>
+                </div>
+              </article>
 
-            {/* Relative vs Absolute URLs */}
-            <article>
-              <h2 className="text-2xl font-bold mb-4">Relative vs Absolute URLs</h2>
-              <p className="text-muted-foreground mb-6">
-                Understanding the difference between relative and absolute URLs is crucial for proper linking:
-              </p>
-              
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                <div className="bg-card rounded-lg border border-border p-5">
-                  <h3 className="font-semibold mb-3 text-primary">Absolute URLs</h3>
-                  <p className="text-sm text-muted-foreground mb-3">
-                    Include the complete address with protocol and domain. Use for external websites.
-                  </p>
-                  <code className="text-xs bg-secondary px-2 py-1 rounded block">
-                    https://www.google.com/search
-                  </code>
+              {/* Relative vs Absolute URLs */}
+              <article>
+                <h2 className="text-2xl font-bold mb-4">Relative vs Absolute URLs</h2>
+                <p className="text-muted-foreground mb-6">
+                  Understanding the difference between relative and absolute URLs is crucial for proper linking:
+                </p>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                  <div className="bg-card rounded-lg border border-border p-5">
+                    <h3 className="font-semibold mb-3 text-primary">Absolute URLs</h3>
+                    <p className="text-sm text-muted-foreground mb-3">
+                      Include the complete address with protocol and domain. Use for external websites.
+                    </p>
+                    <code className="text-xs bg-secondary px-2 py-1 rounded block">
+                      https://www.google.com/search
+                    </code>
+                  </div>
+                  <div className="bg-card rounded-lg border border-border p-5">
+                    <h3 className="font-semibold mb-3 text-primary">Relative URLs</h3>
+                    <p className="text-sm text-muted-foreground mb-3">
+                      Relative to the current page or root. Use for internal pages on your site.
+                    </p>
+                    <code className="text-xs bg-secondary px-2 py-1 rounded block">
+                      /about.html or ../images/logo.png
+                    </code>
+                  </div>
                 </div>
-                <div className="bg-card rounded-lg border border-border p-5">
-                  <h3 className="font-semibold mb-3 text-primary">Relative URLs</h3>
-                  <p className="text-sm text-muted-foreground mb-3">
-                    Relative to the current page or root. Use for internal pages on your site.
-                  </p>
-                  <code className="text-xs bg-secondary px-2 py-1 rounded block">
-                    /about.html or ../images/logo.png
-                  </code>
-                </div>
-              </div>
 
-              <div className="bg-card rounded-xl border border-border overflow-hidden">
-                <div className="flex items-center gap-2 px-4 py-3 bg-secondary/50 border-b border-border">
-                  <div className="w-3 h-3 rounded-full bg-red-500/80" />
-                  <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
-                  <div className="w-3 h-3 rounded-full bg-green-500/80" />
-                  <span className="text-xs text-muted-foreground ml-2">url-types.html</span>
-                </div>
-                <pre className="p-6 text-sm overflow-x-auto">
-                  <code className="font-mono text-foreground">{`<!-- Absolute URL (external site) -->
+                <div className="bg-card rounded-xl border border-border overflow-hidden">
+                  <div className="flex items-center gap-2 px-4 py-3 bg-secondary/50 border-b border-border">
+                    <div className="w-3 h-3 rounded-full bg-red-500/80" />
+                    <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
+                    <div className="w-3 h-3 rounded-full bg-green-500/80" />
+                    <span className="text-xs text-muted-foreground ml-2">url-types.html</span>
+                  </div>
+                  <pre className="p-6 text-sm overflow-x-auto">
+                    <code className="font-mono text-foreground">{`<!-- Absolute URL (external site) -->
 <a href="https://www.mozilla.org">Mozilla</a>
 
 <!-- Root-relative URL (starts from domain root) -->
@@ -115,56 +124,56 @@ const LinksNavigation = () => {
 <!-- Relative URL (relative to current file) -->
 <a href="contact.html">Contact</a>
 <a href="../images/photo.jpg">Photo</a>`}</code>
-                </pre>
-              </div>
-            </article>
-
-            {/* Opening Links */}
-            <article>
-              <h2 className="text-2xl font-bold mb-4">Opening Links in New Tabs</h2>
-              <p className="text-muted-foreground mb-4">
-                Use <code className="px-2 py-1 bg-secondary rounded text-primary">target="_blank"</code> to open links 
-                in a new tab. Always add security attributes when doing this:
-              </p>
-              <div className="bg-card rounded-xl border border-border overflow-hidden">
-                <div className="flex items-center gap-2 px-4 py-3 bg-secondary/50 border-b border-border">
-                  <div className="w-3 h-3 rounded-full bg-red-500/80" />
-                  <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
-                  <div className="w-3 h-3 rounded-full bg-green-500/80" />
-                  <span className="text-xs text-muted-foreground ml-2">new-tab.html</span>
+                  </pre>
                 </div>
-                <pre className="p-6 text-sm overflow-x-auto">
-                  <code className="font-mono text-foreground">{`<!-- Open in new tab with security -->
+              </article>
+
+              {/* Opening Links */}
+              <article>
+                <h2 className="text-2xl font-bold mb-4">Opening Links in New Tabs</h2>
+                <p className="text-muted-foreground mb-4">
+                  Use <code className="px-2 py-1 bg-secondary rounded text-primary">target="_blank"</code> to open links 
+                  in a new tab. Always add security attributes when doing this:
+                </p>
+                <div className="bg-card rounded-xl border border-border overflow-hidden">
+                  <div className="flex items-center gap-2 px-4 py-3 bg-secondary/50 border-b border-border">
+                    <div className="w-3 h-3 rounded-full bg-red-500/80" />
+                    <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
+                    <div className="w-3 h-3 rounded-full bg-green-500/80" />
+                    <span className="text-xs text-muted-foreground ml-2">new-tab.html</span>
+                  </div>
+                  <pre className="p-6 text-sm overflow-x-auto">
+                    <code className="font-mono text-foreground">{`<!-- Open in new tab with security -->
 <a href="https://example.com" 
    target="_blank" 
    rel="noopener noreferrer">
   Visit Example (opens in new tab)
 </a>`}</code>
-                </pre>
-              </div>
-              <div className="bg-primary/5 rounded-lg p-4 border border-primary/20 mt-4">
-                <p className="text-sm text-muted-foreground">
-                  <strong className="text-foreground">Security Note:</strong> Always use <code className="px-1 bg-secondary rounded text-primary">rel="noopener noreferrer"</code> with 
-                  <code className="px-1 bg-secondary rounded text-primary">target="_blank"</code> to prevent security vulnerabilities.
-                </p>
-              </div>
-            </article>
-
-            {/* Email and Phone Links */}
-            <article>
-              <h2 className="text-2xl font-bold mb-4">Email & Phone Links</h2>
-              <p className="text-muted-foreground mb-4">
-                HTML supports special link types for email and phone numbers:
-              </p>
-              <div className="bg-card rounded-xl border border-border overflow-hidden">
-                <div className="flex items-center gap-2 px-4 py-3 bg-secondary/50 border-b border-border">
-                  <div className="w-3 h-3 rounded-full bg-red-500/80" />
-                  <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
-                  <div className="w-3 h-3 rounded-full bg-green-500/80" />
-                  <span className="text-xs text-muted-foreground ml-2">special-links.html</span>
+                  </pre>
                 </div>
-                <pre className="p-6 text-sm overflow-x-auto">
-                  <code className="font-mono text-foreground">{`<!-- Email link -->
+                <div className="bg-primary/5 rounded-lg p-4 border border-primary/20 mt-4">
+                  <p className="text-sm text-muted-foreground">
+                    <strong className="text-foreground">Security Note:</strong> Always use <code className="px-1 bg-secondary rounded text-primary">rel="noopener noreferrer"</code> with 
+                    <code className="px-1 bg-secondary rounded text-primary">target="_blank"</code> to prevent security vulnerabilities.
+                  </p>
+                </div>
+              </article>
+
+              {/* Email and Phone Links */}
+              <article>
+                <h2 className="text-2xl font-bold mb-4">Email & Phone Links</h2>
+                <p className="text-muted-foreground mb-4">
+                  HTML supports special link types for email and phone numbers:
+                </p>
+                <div className="bg-card rounded-xl border border-border overflow-hidden">
+                  <div className="flex items-center gap-2 px-4 py-3 bg-secondary/50 border-b border-border">
+                    <div className="w-3 h-3 rounded-full bg-red-500/80" />
+                    <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
+                    <div className="w-3 h-3 rounded-full bg-green-500/80" />
+                    <span className="text-xs text-muted-foreground ml-2">special-links.html</span>
+                  </div>
+                  <pre className="p-6 text-sm overflow-x-auto">
+                    <code className="font-mono text-foreground">{`<!-- Email link -->
 <a href="mailto:hello@example.com">Send Email</a>
 
 <!-- Email with subject and body -->
@@ -177,25 +186,25 @@ const LinksNavigation = () => {
 
 <!-- SMS link -->
 <a href="sms:+1234567890">Send SMS</a>`}</code>
-                </pre>
-              </div>
-            </article>
-
-            {/* Page Anchors */}
-            <article>
-              <h2 className="text-2xl font-bold mb-4">Page Anchors (Jump Links)</h2>
-              <p className="text-muted-foreground mb-4">
-                Link to specific sections on the same page using ID attributes:
-              </p>
-              <div className="bg-card rounded-xl border border-border overflow-hidden">
-                <div className="flex items-center gap-2 px-4 py-3 bg-secondary/50 border-b border-border">
-                  <div className="w-3 h-3 rounded-full bg-red-500/80" />
-                  <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
-                  <div className="w-3 h-3 rounded-full bg-green-500/80" />
-                  <span className="text-xs text-muted-foreground ml-2">anchors.html</span>
+                  </pre>
                 </div>
-                <pre className="p-6 text-sm overflow-x-auto">
-                  <code className="font-mono text-foreground">{`<!-- Navigation with jump links -->
+              </article>
+
+              {/* Page Anchors */}
+              <article>
+                <h2 className="text-2xl font-bold mb-4">Page Anchors (Jump Links)</h2>
+                <p className="text-muted-foreground mb-4">
+                  Link to specific sections on the same page using ID attributes:
+                </p>
+                <div className="bg-card rounded-xl border border-border overflow-hidden">
+                  <div className="flex items-center gap-2 px-4 py-3 bg-secondary/50 border-b border-border">
+                    <div className="w-3 h-3 rounded-full bg-red-500/80" />
+                    <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
+                    <div className="w-3 h-3 rounded-full bg-green-500/80" />
+                    <span className="text-xs text-muted-foreground ml-2">anchors.html</span>
+                  </div>
+                  <pre className="p-6 text-sm overflow-x-auto">
+                    <code className="font-mono text-foreground">{`<!-- Navigation with jump links -->
 <nav>
   <a href="#about">About</a>
   <a href="#services">Services</a>
@@ -220,26 +229,26 @@ const LinksNavigation = () => {
 
 <!-- Back to top link -->
 <a href="#top">Back to Top</a>`}</code>
-                </pre>
-              </div>
-            </article>
-
-            {/* Download Links */}
-            <article>
-              <h2 className="text-2xl font-bold mb-4">Download Links</h2>
-              <p className="text-muted-foreground mb-4">
-                Use the <code className="px-2 py-1 bg-secondary rounded text-primary">download</code> attribute 
-                to trigger file downloads:
-              </p>
-              <div className="bg-card rounded-xl border border-border overflow-hidden">
-                <div className="flex items-center gap-2 px-4 py-3 bg-secondary/50 border-b border-border">
-                  <div className="w-3 h-3 rounded-full bg-red-500/80" />
-                  <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
-                  <div className="w-3 h-3 rounded-full bg-green-500/80" />
-                  <span className="text-xs text-muted-foreground ml-2">download.html</span>
+                  </pre>
                 </div>
-                <pre className="p-6 text-sm overflow-x-auto">
-                  <code className="font-mono text-foreground">{`<!-- Download with original filename -->
+              </article>
+
+              {/* Download Links */}
+              <article>
+                <h2 className="text-2xl font-bold mb-4">Download Links</h2>
+                <p className="text-muted-foreground mb-4">
+                  Use the <code className="px-2 py-1 bg-secondary rounded text-primary">download</code> attribute 
+                  to trigger file downloads:
+                </p>
+                <div className="bg-card rounded-xl border border-border overflow-hidden">
+                  <div className="flex items-center gap-2 px-4 py-3 bg-secondary/50 border-b border-border">
+                    <div className="w-3 h-3 rounded-full bg-red-500/80" />
+                    <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
+                    <div className="w-3 h-3 rounded-full bg-green-500/80" />
+                    <span className="text-xs text-muted-foreground ml-2">download.html</span>
+                  </div>
+                  <pre className="p-6 text-sm overflow-x-auto">
+                    <code className="font-mono text-foreground">{`<!-- Download with original filename -->
 <a href="/files/document.pdf" download>
   Download PDF
 </a>
@@ -248,63 +257,64 @@ const LinksNavigation = () => {
 <a href="/files/report-2024.pdf" download="annual-report.pdf">
   Download Report
 </a>`}</code>
-                </pre>
-              </div>
-            </article>
-
-            {/* Accessible Links */}
-            <article>
-              <h2 className="text-2xl font-bold mb-4">Accessible Link Text</h2>
-              <p className="text-muted-foreground mb-4">
-                Write descriptive link text that makes sense out of context:
-              </p>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="bg-red-500/10 rounded-lg border border-red-500/30 p-4">
-                  <h4 className="font-semibold text-red-400 mb-2">❌ Bad Examples</h4>
-                  <ul className="text-sm text-muted-foreground space-y-1">
-                    <li>• <code className="px-1 bg-secondary rounded">Click here</code></li>
-                    <li>• <code className="px-1 bg-secondary rounded">Read more</code></li>
-                    <li>• <code className="px-1 bg-secondary rounded">Learn more</code></li>
-                  </ul>
+                  </pre>
                 </div>
-                <div className="bg-green-500/10 rounded-lg border border-green-500/30 p-4">
-                  <h4 className="font-semibold text-green-400 mb-2">✓ Good Examples</h4>
-                  <ul className="text-sm text-muted-foreground space-y-1">
-                    <li>• <code className="px-1 bg-secondary rounded">View our pricing plans</code></li>
-                    <li>• <code className="px-1 bg-secondary rounded">Read the full article about CSS Grid</code></li>
-                    <li>• <code className="px-1 bg-secondary rounded">Download the 2024 annual report</code></li>
-                  </ul>
+              </article>
+
+              {/* Accessible Links */}
+              <article>
+                <h2 className="text-2xl font-bold mb-4">Accessible Link Text</h2>
+                <p className="text-muted-foreground mb-4">
+                  Write descriptive link text that makes sense out of context:
+                </p>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="bg-red-500/10 rounded-lg border border-red-500/30 p-4">
+                    <h4 className="font-semibold text-red-400 mb-2">❌ Bad Examples</h4>
+                    <ul className="text-sm text-muted-foreground space-y-1">
+                      <li>• <code className="px-1 bg-secondary rounded">Click here</code></li>
+                      <li>• <code className="px-1 bg-secondary rounded">Read more</code></li>
+                      <li>• <code className="px-1 bg-secondary rounded">Learn more</code></li>
+                    </ul>
+                  </div>
+                  <div className="bg-green-500/10 rounded-lg border border-green-500/30 p-4">
+                    <h4 className="font-semibold text-green-400 mb-2">✓ Good Examples</h4>
+                    <ul className="text-sm text-muted-foreground space-y-1">
+                      <li>• <code className="px-1 bg-secondary rounded">View our pricing plans</code></li>
+                      <li>• <code className="px-1 bg-secondary rounded">Read the full article about CSS Grid</code></li>
+                      <li>• <code className="px-1 bg-secondary rounded">Download the 2024 annual report</code></li>
+                    </ul>
+                  </div>
                 </div>
-              </div>
-            </article>
+              </article>
 
-            {/* Key Points */}
-            <article className="bg-primary/5 rounded-xl p-6 border border-primary/20">
-              <h2 className="text-xl font-bold mb-4">Key Points to Remember</h2>
-              <ul className="space-y-2 text-muted-foreground">
-                <li className="flex items-start gap-2">
-                  <span className="text-primary font-bold">✓</span>
-                  <span>Use relative URLs for internal links, absolute for external sites</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-primary font-bold">✓</span>
-                  <span>Always add <code className="px-1 bg-secondary rounded text-primary">rel="noopener noreferrer"</code> with <code className="px-1 bg-secondary rounded text-primary">target="_blank"</code></span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-primary font-bold">✓</span>
-                  <span>Write descriptive, meaningful link text for accessibility</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-primary font-bold">✓</span>
-                  <span>Use <code className="px-1 bg-secondary rounded text-primary">mailto:</code> and <code className="px-1 bg-secondary rounded text-primary">tel:</code> for contact links</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-primary font-bold">✓</span>
-                  <span>Use page anchors (#id) for in-page navigation</span>
-                </li>
-              </ul>
-            </article>
+              {/* Key Points */}
+              <article className="bg-primary/5 rounded-xl p-6 border border-primary/20">
+                <h2 className="text-xl font-bold mb-4">Key Points to Remember</h2>
+                <ul className="space-y-2 text-muted-foreground">
+                  <li className="flex items-start gap-2">
+                    <span className="text-primary font-bold">✓</span>
+                    <span>Use relative URLs for internal links, absolute for external sites</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-primary font-bold">✓</span>
+                    <span>Always add <code className="px-1 bg-secondary rounded text-primary">rel="noopener noreferrer"</code> with <code className="px-1 bg-secondary rounded text-primary">target="_blank"</code></span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-primary font-bold">✓</span>
+                    <span>Write descriptive, meaningful link text for accessibility</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-primary font-bold">✓</span>
+                    <span>Use <code className="px-1 bg-secondary rounded text-primary">mailto:</code> and <code className="px-1 bg-secondary rounded text-primary">tel:</code> for contact links</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-primary font-bold">✓</span>
+                    <span>Use page anchors (#id) for in-page navigation</span>
+                  </li>
+                </ul>
+              </article>
 
+            </div>
           </div>
         </div>
       </section>
