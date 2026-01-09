@@ -8,8 +8,8 @@ const contactMethods = [
     icon: Mail,
     title: "Email Us",
     description: "Send us a message and we'll get back to you within 24-48 hours.",
-    value: "contact@htmlcssblog.com",
-    href: "mailto:contact@htmlcssblog.com",
+    value: "htmlcssblog@gmail.com",
+    href: "mailto:htmlcssblog@gmail.com",
     action: "Send Email",
   },
   {
