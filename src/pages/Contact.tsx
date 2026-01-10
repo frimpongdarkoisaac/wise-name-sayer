@@ -1,33 +1,14 @@
-import { Mail, Instagram } from "lucide-react";
+import { Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SEO from "@/components/seo/SEO";
 import Layout from "@/components/layout/Layout";
-
-const contactMethods = [
-  {
-    icon: Mail,
-    title: "Email Us",
-    description: "Send us a message and we'll get back to you within 24-48 hours.",
-    value: "htmlcssblog@gmail.com",
-    href: "mailto:htmlcssblog@gmail.com",
-    action: "Send Email",
-  },
-  {
-    icon: Instagram,
-    title: "Follow on Instagram",
-    description: "Get daily tips, code snippets, and behind-the-scenes content.",
-    value: "@htmlcssblog",
-    href: "https://instagram.com/htmlcssblog",
-    action: "Follow Us",
-  },
-];
 
 const Contact = () => {
   return (
     <Layout>
       <SEO
         title="Contact Us"
-        description="Get in touch with HTML+CSS Blog via email or Instagram. Connect with us for web development resources, tutorials, and project ideas."
+        description="Get in touch with HTML+CSS Blog via email. Connect with us for web development resources, tutorials, and project ideas."
         keywords="contact, get in touch, HTML CSS blog, web development help"
       />
 
@@ -44,39 +25,31 @@ const Contact = () => {
         </div>
       </section>
 
-      {/* Contact Methods */}
+      {/* Email Contact */}
       <section className="py-16">
         <div className="section-container">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto">
-            {contactMethods.map((method, index) => (
-              <article
-                key={index}
-                className="group flex flex-col items-center text-center p-8 rounded-xl bg-card border border-border hover:border-primary/50 transition-all duration-300"
-              >
-                <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
-                  <method.icon className="h-8 w-8 text-primary" />
-                </div>
+          <div className="max-w-xl mx-auto">
+            <article className="group flex flex-col items-center text-center p-8 rounded-xl bg-card border border-border hover:border-primary/50 transition-all duration-300">
+              <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
+                <Mail className="h-8 w-8 text-primary" />
+              </div>
 
-                <h2 className="text-xl font-semibold mb-2">{method.title}</h2>
-                <p className="text-muted-foreground text-sm mb-4">
-                  {method.description}
-                </p>
-                <p className="text-primary font-medium mb-6">{method.value}</p>
+              <h2 className="text-xl font-semibold mb-2">Email Us</h2>
+              <p className="text-muted-foreground text-sm mb-4">
+                Send us a message and we'll get back to you within 24-48 hours.
+              </p>
+              <p className="text-primary font-medium mb-6">htmlcssblog@gmail.com</p>
 
-                <Button asChild variant="outline" className="w-full mt-auto">
-                  <a
-                    href={method.href}
-                    target={method.href.startsWith("http") ? "_blank" : undefined}
-                    rel={method.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                  >
-                    {method.action}
-                  </a>
-                </Button>
-              </article>
-            ))}
+              <Button asChild variant="outline" className="w-full mt-auto">
+                <a href="mailto:htmlcssblog@gmail.com">
+                  Send Email
+                </a>
+              </Button>
+            </article>
           </div>
         </div>
       </section>
+
 
       {/* FAQ Teaser */}
       <section className="py-16 bg-secondary/30">

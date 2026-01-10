@@ -3,6 +3,8 @@ import { FormInput, ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SEO from "@/components/seo/SEO";
 import LayoutComponent from "@/components/layout/Layout";
+import TopicSidebar from "@/components/guide/TopicSidebar";
+import { htmlTopics } from "@/data/htmlTopics";
 
 const Forms = () => {
   return (
@@ -40,7 +42,9 @@ const Forms = () => {
       {/* Content */}
       <section className="py-12">
         <div className="section-container">
-          <div className="max-w-4xl mx-auto space-y-12">
+          <div className="flex gap-8">
+            <TopicSidebar topics={htmlTopics} guideTitle="HTML Guide" guidePath="/html-guide" />
+            <div className="flex-1 max-w-4xl space-y-12">
             
             {/* Basic Form Structure */}
             <article>
