@@ -25,6 +25,19 @@ import Tables from "./pages/topics/html/Tables";
 import Forms from "./pages/topics/html/Forms";
 import SemanticHTML from "./pages/topics/html/SemanticHTML";
 
+// CSS Topic Pages
+import CSSIntroduction from "./pages/topics/css/Introduction";
+import CSSSelectors from "./pages/topics/css/Selectors";
+import CSSStylingText from "./pages/topics/css/StylingText";
+import CSSBoxModel from "./pages/topics/css/BoxModel";
+import CSSLayout from "./pages/topics/css/Layout";
+import CSSFlexbox from "./pages/topics/css/Flexbox";
+import CSSGrid from "./pages/topics/css/Grid";
+import CSSBackgroundsBorders from "./pages/topics/css/BackgroundsBorders";
+import CSSResponsiveDesign from "./pages/topics/css/ResponsiveDesign";
+import CSSAnimations from "./pages/topics/css/Animations";
+import CSSBestPractices from "./pages/topics/css/BestPractices";
+
 const queryClient = new QueryClient();
 
 const App = () => (
@@ -54,6 +67,19 @@ const App = () => (
               <Route path="/html/tables" element={<Tables />} />
               <Route path="/html/forms" element={<Forms />} />
               <Route path="/html/semantic-html" element={<SemanticHTML />} />
+              
+              {/* CSS Topic Routes */}
+              <Route path="/css/introduction" element={<CSSIntroduction />} />
+              <Route path="/css/selectors" element={<CSSSelectors />} />
+              <Route path="/css/styling-text" element={<CSSStylingText />} />
+              <Route path="/css/box-model" element={<CSSBoxModel />} />
+              <Route path="/css/layout" element={<CSSLayout />} />
+              <Route path="/css/flexbox" element={<CSSFlexbox />} />
+              <Route path="/css/grid" element={<CSSGrid />} />
+              <Route path="/css/backgrounds-borders" element={<CSSBackgroundsBorders />} />
+              <Route path="/css/responsive-design" element={<CSSResponsiveDesign />} />
+              <Route path="/css/animations" element={<CSSAnimations />} />
+              <Route path="/css/best-practices" element={<CSSBestPractices />} />
               
               <Route path="*" element={<NotFound />} />
             </Routes>
