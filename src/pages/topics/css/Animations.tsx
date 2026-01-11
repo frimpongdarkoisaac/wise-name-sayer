@@ -5,6 +5,7 @@ import SEO from "@/components/seo/SEO";
 import LayoutComponent from "@/components/layout/Layout";
 import TopicSidebar from "@/components/guide/TopicSidebar";
 import { cssTopics } from "@/data/cssTopics";
+import CodeEditor from "@/components/code-editor/CodeEditor";
 
 const Animations = () => {
   return (
@@ -314,45 +315,86 @@ const Animations = () => {
                 </div>
               </article>
 
-              {/* Performance Tips */}
+              {/* Interactive Example */}
               <article>
-                <h2 className="text-2xl font-bold mb-4">Performance Tips</h2>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="bg-green-500/10 rounded-lg border border-green-500/30 p-4">
-                    <h4 className="font-semibold text-green-400 mb-2">✓ Animate These (GPU accelerated)</h4>
-                    <ul className="text-sm text-muted-foreground space-y-1">
-                      <li>• transform (translate, scale, rotate)</li>
-                      <li>• opacity</li>
-                    </ul>
-                  </div>
-                  <div className="bg-red-500/10 rounded-lg border border-red-500/30 p-4">
-                    <h4 className="font-semibold text-red-400 mb-2">✗ Avoid Animating</h4>
-                    <ul className="text-sm text-muted-foreground space-y-1">
-                      <li>• width, height</li>
-                      <li>• top, left, right, bottom</li>
-                      <li>• margin, padding</li>
-                    </ul>
-                  </div>
-                </div>
-                <div className="bg-card rounded-xl border border-border overflow-hidden mt-4">
-                  <div className="flex items-center gap-2 px-4 py-3 bg-secondary/50 border-b border-border">
-                    <span className="text-xs text-muted-foreground ml-2">performance.css</span>
-                  </div>
-                  <pre className="p-6 text-sm overflow-x-auto">
-                    <code className="font-mono text-foreground">{`/* Force GPU acceleration */
-.animated {
-  will-change: transform, opacity;
-  transform: translateZ(0); /* Creates new layer */
+                <h2 className="text-2xl font-bold mb-4">Try It Yourself</h2>
+                <p className="text-muted-foreground mb-6">
+                  Experiment with animations in the live editor:
+                </p>
+                <CodeEditor 
+                  title="Interactive Animation Playground"
+                  initialHtml={`<div class="demo-container">
+  <div class="box bounce">Bounce</div>
+  <div class="box pulse">Pulse</div>
+  <div class="box spin">Spin</div>
+</div>
+
+<button class="hover-button">Hover Me!</button>
+
+<p class="hint">Edit the CSS to modify animations!</p>`}
+                  initialCss={`.demo-container {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  padding: 20px;
 }
 
-/* Use transform instead of position */
-/* Bad */
-.move-bad { left: 100px; }
+.box {
+  width: 80px;
+  height: 80px;
+  background: #3b82f6;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 12px;
+}
 
-/* Good */
-.move-good { transform: translateX(100px); }`}</code>
-                  </pre>
-                </div>
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.bounce { animation: bounce 1s ease-in-out infinite; }
+.pulse { animation: pulse 1.5s ease-in-out infinite; background: #8b5cf6; }
+.spin { animation: spin 2s linear infinite; background: #10b981; }
+
+.hover-button {
+  display: block;
+  margin: 20px auto;
+  padding: 12px 24px;
+  background: #f59e0b;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.hint {
+  text-align: center;
+  color: #64748b;
+  font-size: 14px;
+}`}
+                />
               </article>
 
               {/* Key Points */}

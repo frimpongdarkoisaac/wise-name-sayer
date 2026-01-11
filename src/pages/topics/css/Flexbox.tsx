@@ -5,6 +5,7 @@ import SEO from "@/components/seo/SEO";
 import LayoutComponent from "@/components/layout/Layout";
 import TopicSidebar from "@/components/guide/TopicSidebar";
 import { cssTopics } from "@/data/cssTopics";
+import CodeEditor from "@/components/code-editor/CodeEditor";
 
 const Flexbox = () => {
   return (
@@ -279,51 +280,59 @@ const Flexbox = () => {
                 </div>
               </article>
 
-              {/* Common Patterns */}
+              {/* Interactive Example */}
               <article>
-                <h2 className="text-2xl font-bold mb-4">Common Flexbox Patterns</h2>
-                <div className="bg-card rounded-xl border border-border overflow-hidden">
-                  <div className="flex items-center gap-2 px-4 py-3 bg-secondary/50 border-b border-border">
-                    <div className="w-3 h-3 rounded-full bg-red-500/80" />
-                    <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
-                    <div className="w-3 h-3 rounded-full bg-green-500/80" />
-                    <span className="text-xs text-muted-foreground ml-2">patterns.css</span>
-                  </div>
-                  <pre className="p-6 text-sm overflow-x-auto">
-                    <code className="font-mono text-foreground">{`/* Center anything */
-.center-everything {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
+                <h2 className="text-2xl font-bold mb-4">Try It Yourself</h2>
+                <p className="text-muted-foreground mb-6">
+                  Experiment with Flexbox properties in the live editor:
+                </p>
+                <CodeEditor 
+                  title="Interactive Flexbox Playground"
+                  initialHtml={`<div class="container">
+  <div class="item">1</div>
+  <div class="item">2</div>
+  <div class="item">3</div>
+</div>
 
-/* Navigation bar */
-.navbar {
+<h3>Try changing these CSS properties:</h3>
+<ul>
+  <li>justify-content: flex-start, center, space-between</li>
+  <li>align-items: flex-start, center, stretch</li>
+  <li>flex-direction: row, column</li>
+  <li>flex-wrap: nowrap, wrap</li>
+</ul>`}
+                  initialCss={`.container {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 10px;
+  height: 150px;
+  background: #f1f5f9;
+  padding: 20px;
+  border-radius: 8px;
 }
 
-/* Card layout */
-.card-container {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-}
-.card {
-  flex: 1 1 300px; /* Grow, shrink, min 300px */
+.item {
+  background: #3b82f6;
+  color: white;
+  padding: 20px 30px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 24px;
 }
 
-/* Sticky footer */
-.page {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
+h3 {
+  margin-top: 20px;
+  color: #334155;
 }
-.main { flex: 1; }
-.footer { /* Stays at bottom */ }`}</code>
-                  </pre>
-                </div>
+
+ul {
+  color: #64748b;
+  font-size: 14px;
+}
+
+li { margin: 5px 0; }`}
+                />
               </article>
 
               {/* Key Points */}

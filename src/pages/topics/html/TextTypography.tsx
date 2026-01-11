@@ -5,6 +5,7 @@ import SEO from "@/components/seo/SEO";
 import LayoutComponent from "@/components/layout/Layout";
 import TopicSidebar from "@/components/guide/TopicSidebar";
 import { htmlTopics } from "@/data/htmlTopics";
+import CodeEditor from "@/components/code-editor/CodeEditor";
 
 const TextTypography = () => {
   return (
@@ -206,34 +207,72 @@ than knowledge.</q></p>`}</code>
                 </div>
               </article>
 
-              {/* Preformatted Text */}
+              {/* Interactive Example */}
               <article>
-                <h2 className="text-2xl font-bold mb-4">Preformatted Text & Code</h2>
-                <p className="text-muted-foreground mb-4">
-                  For code or text where whitespace matters:
+                <h2 className="text-2xl font-bold mb-4">Try It Yourself</h2>
+                <p className="text-muted-foreground mb-6">
+                  Experiment with text formatting elements in the live editor:
                 </p>
-                <div className="bg-card rounded-xl border border-border overflow-hidden">
-                  <div className="flex items-center gap-2 px-4 py-3 bg-secondary/50 border-b border-border">
-                    <div className="w-3 h-3 rounded-full bg-red-500/80" />
-                    <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
-                    <div className="w-3 h-3 rounded-full bg-green-500/80" />
-                    <span className="text-xs text-muted-foreground ml-2">code.html</span>
-                  </div>
-                  <pre className="p-6 text-sm overflow-x-auto">
-                    <code className="font-mono text-foreground">{`<!-- Inline code -->
-<p>Use the <code>console.log()</code> function to debug.</p>
+                <CodeEditor 
+                  title="Interactive Text Formatting"
+                  initialHtml={`<h1>Main Heading</h1>
+<h2>Section Heading</h2>
 
-<!-- Preformatted block -->
-<pre>
-  function hello() {
-    console.log("Hello, World!");
-  }
-</pre>
+<p>This paragraph contains <strong>important</strong> text and <em>emphasized</em> words.</p>
 
-<!-- Keyboard input -->
-<p>Press <kbd>Ctrl</kbd> + <kbd>C</kbd> to copy.</p>`}</code>
-                  </pre>
-                </div>
+<p>You can <mark>highlight</mark> text and show <small>smaller</small> text.</p>
+
+<p>Chemical formulas: H<sub>2</sub>O, CO<sub>2</sub></p>
+<p>Math notation: E=mc<sup>2</sup>, x<sup>2</sup>+y<sup>2</sup></p>
+
+<p>Show edits: <del>old text</del> <ins>new text</ins></p>
+
+<blockquote>
+  <p>"The best way to predict the future is to create it."</p>
+  <footer>— <cite>Peter Drucker</cite></footer>
+</blockquote>
+
+<pre><code>function greet() {
+  console.log("Hello!");
+}</code></pre>`}
+                  initialCss={`body {
+  font-family: Georgia, serif;
+  line-height: 1.6;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+h1 { color: #1a365d; }
+h2 { color: #2c5282; }
+
+mark {
+  background: #fef08a;
+  padding: 2px 4px;
+}
+
+blockquote {
+  border-left: 4px solid #3b82f6;
+  margin: 20px 0;
+  padding: 10px 20px;
+  background: #f0f9ff;
+  font-style: italic;
+}
+
+pre {
+  background: #1e293b;
+  color: #e2e8f0;
+  padding: 15px;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+del { color: #dc2626; }
+ins { 
+  color: #16a34a; 
+  text-decoration: none;
+}`}
+                />
               </article>
 
               {/* Key Points */}

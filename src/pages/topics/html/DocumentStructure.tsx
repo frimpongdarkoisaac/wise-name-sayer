@@ -5,6 +5,7 @@ import SEO from "@/components/seo/SEO";
 import LayoutComponent from "@/components/layout/Layout";
 import TopicSidebar from "@/components/guide/TopicSidebar";
 import { htmlTopics } from "@/data/htmlTopics";
+import CodeEditor from "@/components/code-editor/CodeEditor";
 
 const DocumentStructure = () => {
   return (
@@ -191,46 +192,68 @@ const DocumentStructure = () => {
                 </div>
               </article>
 
-              {/* Complete Example */}
+              {/* Interactive Example */}
               <article>
-                <h2 className="text-2xl font-bold mb-4">Complete HTML Document</h2>
+                <h2 className="text-2xl font-bold mb-4">Try It Yourself</h2>
                 <p className="text-muted-foreground mb-6">
-                  Here's a complete, properly structured HTML5 document that you can use as a starting template:
+                  Edit the HTML below and see the result in real-time:
                 </p>
-                <div className="bg-card rounded-xl border border-border overflow-hidden">
-                  <div className="flex items-center gap-2 px-4 py-3 bg-secondary/50 border-b border-border">
-                    <div className="w-3 h-3 rounded-full bg-red-500/80" />
-                    <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
-                    <div className="w-3 h-3 rounded-full bg-green-500/80" />
-                    <span className="text-xs text-muted-foreground ml-2">index.html</span>
-                  </div>
-                  <pre className="p-6 text-sm overflow-x-auto">
-                    <code className="font-mono text-foreground">{`<!DOCTYPE html>
+                <CodeEditor 
+                  title="Interactive HTML Document"
+                  initialHtml={`<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="A brief description of your page">
-  <title>My Website</title>
-  <link rel="stylesheet" href="styles.css">
+  <title>My First Page</title>
 </head>
 <body>
   <header>
-    <h1>My Website</h1>
+    <h1>Welcome!</h1>
+    <nav>
+      <a href="#">Home</a> |
+      <a href="#">About</a>
+    </nav>
   </header>
   
   <main>
-    <h2>Welcome!</h2>
-    <p>This is my first web page.</p>
+    <h2>Main Content</h2>
+    <p>This is my first web page. Try editing this text!</p>
   </main>
   
   <footer>
-    <p>&copy; 2024</p>
+    <p>&copy; 2024 My Website</p>
   </footer>
 </body>
-</html>`}</code>
-                  </pre>
-                </div>
+</html>`}
+                  initialCss={`body {
+  font-family: Arial, sans-serif;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+header {
+  border-bottom: 2px solid #333;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+
+h1 { color: #2563eb; }
+
+nav a {
+  color: #666;
+  text-decoration: none;
+}
+
+nav a:hover { color: #2563eb; }
+
+footer {
+  margin-top: 30px;
+  padding-top: 10px;
+  border-top: 1px solid #ccc;
+  color: #666;
+  font-size: 14px;
+}`}
+                />
               </article>
 
               {/* Key Points */}
