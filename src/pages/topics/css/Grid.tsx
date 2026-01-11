@@ -5,6 +5,7 @@ import SEO from "@/components/seo/SEO";
 import LayoutComponent from "@/components/layout/Layout";
 import TopicSidebar from "@/components/guide/TopicSidebar";
 import { cssTopics } from "@/data/cssTopics";
+import CodeEditor from "@/components/code-editor/CodeEditor";
 
 const Grid = () => {
   return (
@@ -271,44 +272,59 @@ const Grid = () => {
                 </div>
               </article>
 
-              {/* Responsive Grid */}
+              {/* Interactive Example */}
               <article>
-                <h2 className="text-2xl font-bold mb-4">Responsive Grid</h2>
-                <div className="bg-card rounded-xl border border-border overflow-hidden">
-                  <div className="flex items-center gap-2 px-4 py-3 bg-secondary/50 border-b border-border">
-                    <div className="w-3 h-3 rounded-full bg-red-500/80" />
-                    <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
-                    <div className="w-3 h-3 rounded-full bg-green-500/80" />
-                    <span className="text-xs text-muted-foreground ml-2">responsive.css</span>
-                  </div>
-                  <pre className="p-6 text-sm overflow-x-auto">
-                    <code className="font-mono text-foreground">{`/* Auto-responsive card grid */
-.card-grid {
+                <h2 className="text-2xl font-bold mb-4">Try It Yourself</h2>
+                <p className="text-muted-foreground mb-6">
+                  Experiment with CSS Grid in the live editor:
+                </p>
+                <CodeEditor 
+                  title="Interactive Grid Playground"
+                  initialHtml={`<div class="grid-container">
+  <div class="item header">Header</div>
+  <div class="item sidebar">Sidebar</div>
+  <div class="item main">Main Content</div>
+  <div class="item footer">Footer</div>
+</div>
+
+<h3>Try these changes:</h3>
+<ul>
+  <li>Change grid-template-columns values</li>
+  <li>Modify grid-template-areas</li>
+  <li>Adjust the gap property</li>
+</ul>`}
+                  initialCss={`.grid-container {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 24px;
+  grid-template-columns: 150px 1fr;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "header header"
+    "sidebar main"
+    "footer footer";
+  gap: 10px;
+  height: 200px;
 }
 
-/* Responsive with media queries */
-.layout {
-  display: grid;
-  grid-template-columns: 1fr;  /* Mobile: single column */
-  gap: 20px;
+.item {
+  background: #3b82f6;
+  color: white;
+  padding: 15px;
+  border-radius: 8px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-@media (min-width: 768px) {
-  .layout {
-    grid-template-columns: 250px 1fr;  /* Tablet: sidebar + main */
-  }
-}
+.header { grid-area: header; background: #8b5cf6; }
+.sidebar { grid-area: sidebar; background: #10b981; }
+.main { grid-area: main; }
+.footer { grid-area: footer; background: #f59e0b; }
 
-@media (min-width: 1024px) {
-  .layout {
-    grid-template-columns: 250px 1fr 250px;  /* Desktop: 3 columns */
-  }
-}`}</code>
-                  </pre>
-                </div>
+h3 { margin-top: 15px; color: #334155; }
+ul { color: #64748b; font-size: 14px; }
+li { margin: 5px 0; }`}
+                />
               </article>
 
               {/* Key Points */}
