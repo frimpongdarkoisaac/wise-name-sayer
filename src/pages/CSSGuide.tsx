@@ -7,51 +7,80 @@ import LayoutComponent from "@/components/layout/Layout";
 const topics = [
   {
     icon: Palette,
+    title: "Introduction to CSS",
+    description: "Learn what CSS is, how it works, and why it's essential for web design.",
+    concepts: ["What is CSS", "CSS syntax", "How CSS works", "CSS versions"],
+    path: "/css/introduction",
+  },
+  {
+    icon: Palette,
     title: "CSS Selectors",
     description: "Target HTML elements precisely using type, class, ID, and advanced selectors.",
     concepts: ["Type selectors", "Class & ID selectors", "Pseudo-classes", "Attribute selectors"],
+    path: "/css/selectors",
   },
   {
     icon: Settings,
     title: "Styling Text",
     description: "Control typography with font properties, colors, and text decoration.",
     concepts: ["Font family & size", "Color & weight", "Line height", "Text decoration"],
+    path: "/css/styling-text",
   },
   {
     icon: Box,
     title: "Box Model",
     description: "Understand content, padding, border, and margin relationships.",
     concepts: ["Content area", "Padding", "Border", "Margin & box-sizing"],
+    path: "/css/box-model",
+  },
+  {
+    icon: Move,
+    title: "Layout & Positioning",
+    description: "Control element placement with static, relative, absolute, and fixed positioning.",
+    concepts: ["Static & relative", "Absolute & fixed", "Z-index", "Sticky positioning"],
+    path: "/css/layout",
   },
   {
     icon: LayoutGrid,
     title: "Flexbox Layout",
     description: "Create flexible one-dimensional layouts for rows and columns.",
     concepts: ["Flex container", "Flex items", "Justify & align", "Flex wrap"],
+    path: "/css/flexbox",
   },
   {
     icon: Layers,
     title: "CSS Grid",
     description: "Build powerful two-dimensional layouts with rows and columns.",
     concepts: ["Grid container", "Grid items", "Template areas", "Gap & alignment"],
+    path: "/css/grid",
   },
   {
-    icon: Move,
-    title: "Positioning",
-    description: "Control element placement with static, relative, absolute, and fixed positioning.",
-    concepts: ["Static & relative", "Absolute & fixed", "Z-index", "Sticky positioning"],
+    icon: Palette,
+    title: "Backgrounds & Borders",
+    description: "Style backgrounds with colors, images, gradients, and create decorative borders.",
+    concepts: ["Background color", "Background image", "Border styles", "Border radius"],
+    path: "/css/backgrounds-borders",
   },
   {
     icon: Smartphone,
     title: "Responsive Design",
     description: "Create layouts that adapt to different screen sizes with media queries.",
     concepts: ["Media queries", "Breakpoints", "Viewport units", "Mobile-first"],
+    path: "/css/responsive-design",
   },
   {
     icon: Sparkles,
     title: "Transitions & Animations",
     description: "Add smooth transitions and keyframe animations to your elements.",
     concepts: ["Transition properties", "Keyframes", "Animation timing", "CSS variables"],
+    path: "/css/animations",
+  },
+  {
+    icon: Settings,
+    title: "Best Practices",
+    description: "Learn CSS best practices for maintainable and efficient stylesheets.",
+    concepts: ["Code organization", "Naming conventions", "Performance", "Accessibility"],
+    path: "/css/best-practices",
   },
 ];
 
@@ -288,8 +317,9 @@ const CSSGuide = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {topics.map((topic, index) => (
-              <article
+              <Link
                 key={index}
+                to={topic.path}
                 className="group flex gap-4 p-6 rounded-xl bg-card border border-border hover:border-primary/50 transition-all duration-300"
               >
                 <div className="w-12 h-12 shrink-0 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
@@ -313,7 +343,7 @@ const CSSGuide = () => {
                     ))}
                   </div>
                 </div>
-              </article>
+              </Link>
             ))}
           </div>
         </div>
