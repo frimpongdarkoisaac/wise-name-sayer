@@ -5,6 +5,7 @@ import SEO from "@/components/seo/SEO";
 import LayoutComponent from "@/components/layout/Layout";
 import TopicSidebar from "@/components/guide/TopicSidebar";
 import { cssTopics } from "@/data/cssTopics";
+import CodeEditor from "@/components/code-editor/CodeEditor";
 
 const Layout = () => {
   return (
@@ -303,6 +304,16 @@ const Layout = () => {
                     (relative, absolute, fixed, or sticky).
                   </p>
                 </div>
+              </article>
+
+              {/* Try It Yourself */}
+              <article>
+                <h2 className="text-2xl font-bold mb-4">Try It Yourself</h2>
+                <CodeEditor
+                  title="Layout Techniques - Live Editor"
+                  initialHtml={`<div class="parent">\n  <div class="static-box">Static</div>\n  <div class="relative-box">Relative</div>\n  <div class="absolute-box">Absolute</div>\n</div>`}
+                  initialCss={`.parent {\n  position: relative;\n  background: #ecf0f1;\n  padding: 40px;\n  height: 200px;\n}\n\n.static-box {\n  background: #3498db;\n  color: white;\n  padding: 10px;\n  margin-bottom: 10px;\n}\n\n.relative-box {\n  position: relative;\n  top: 10px;\n  left: 20px;\n  background: #2ecc71;\n  color: white;\n  padding: 10px;\n}\n\n.absolute-box {\n  position: absolute;\n  top: 10px;\n  right: 10px;\n  background: #e74c3c;\n  color: white;\n  padding: 10px;\n}`}
+                />
               </article>
 
               {/* Key Points */}

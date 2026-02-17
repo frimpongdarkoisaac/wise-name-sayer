@@ -5,6 +5,7 @@ import SEO from "@/components/seo/SEO";
 import LayoutComponent from "@/components/layout/Layout";
 import TopicSidebar from "@/components/guide/TopicSidebar";
 import { cssTopics } from "@/data/cssTopics";
+import CodeEditor from "@/components/code-editor/CodeEditor";
 
 const BoxModel = () => {
   return (
@@ -310,6 +311,16 @@ const BoxModel = () => {
 .auto-width { width: auto; }`}</code>
                   </pre>
                 </div>
+              </article>
+
+              {/* Try It Yourself */}
+              <article>
+                <h2 className="text-2xl font-bold mb-4">Try It Yourself</h2>
+                <CodeEditor
+                  title="Box Model - Live Editor"
+                  initialHtml={`<div class="box">Content Box</div>\n<div class="box border-box">Border Box</div>`}
+                  initialCss={`* { box-sizing: content-box; }\n\n.box {\n  width: 200px;\n  padding: 20px;\n  border: 5px solid #3498db;\n  margin: 10px;\n  background-color: #ecf0f1;\n  text-align: center;\n}\n\n.border-box {\n  box-sizing: border-box;\n  border-color: #e74c3c;\n}`}
+                />
               </article>
 
               {/* Key Points */}

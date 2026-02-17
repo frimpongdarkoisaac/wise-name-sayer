@@ -5,6 +5,7 @@ import SEO from "@/components/seo/SEO";
 import LayoutComponent from "@/components/layout/Layout";
 import TopicSidebar from "@/components/guide/TopicSidebar";
 import { htmlTopics } from "@/data/htmlTopics";
+import CodeEditor from "@/components/code-editor/CodeEditor";
 
 const LinksNavigation = () => {
   return (
@@ -285,6 +286,16 @@ const LinksNavigation = () => {
                     </ul>
                   </div>
                 </div>
+              </article>
+
+              {/* Try It Yourself */}
+              <article>
+                <h2 className="text-2xl font-bold mb-4">Try It Yourself</h2>
+                <CodeEditor
+                  title="Links & Navigation - Live Editor"
+                  initialHtml={`<nav>\n  <a href="#about">About</a>\n  <a href="#services">Services</a>\n  <a href="#contact">Contact</a>\n</nav>\n\n<section id="about">\n  <h2>About Us</h2>\n  <p>We build great websites.</p>\n</section>\n\n<section id="services">\n  <h2>Services</h2>\n  <p>Web design and development.</p>\n</section>\n\n<a href="mailto:hello@example.com">Email Us</a>`}
+                  initialCss={`body { font-family: sans-serif; padding: 10px; }\nnav { display: flex; gap: 16px; margin-bottom: 20px; }\nnav a {\n  color: #3498db;\n  text-decoration: none;\n  padding: 4px 8px;\n}\nnav a:hover {\n  background: #3498db;\n  color: white;\n  border-radius: 4px;\n}\nsection { margin: 20px 0; }\nh2 { color: #2c3e50; }`}
+                />
               </article>
 
               {/* Key Points */}

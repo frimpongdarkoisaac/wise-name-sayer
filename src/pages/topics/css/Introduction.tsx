@@ -5,6 +5,7 @@ import SEO from "@/components/seo/SEO";
 import LayoutComponent from "@/components/layout/Layout";
 import TopicSidebar from "@/components/guide/TopicSidebar";
 import { cssTopics } from "@/data/cssTopics";
+import CodeEditor from "@/components/code-editor/CodeEditor";
 
 const Introduction = () => {
   return (
@@ -175,6 +176,17 @@ p { color: gray; }`}</code>
                     <p className="text-sm text-muted-foreground">Essential skill for web development jobs</p>
                   </div>
                 </div>
+              </article>
+
+              {/* Try It Yourself */}
+              <article>
+                <h2 className="text-2xl font-bold mb-4">Try It Yourself</h2>
+                <p className="text-muted-foreground mb-4">Edit the CSS below to see how styles affect the HTML:</p>
+                <CodeEditor
+                  title="CSS Basics - Live Editor"
+                  initialHtml={`<h1>Hello World</h1>\n<p>Welcome to CSS! Try changing the styles.</p>\n<p class="highlight">This is highlighted text.</p>`}
+                  initialCss={`h1 {\n  color: blue;\n  font-size: 2rem;\n}\n\np {\n  color: gray;\n  line-height: 1.6;\n}\n\n.highlight {\n  background-color: yellow;\n  padding: 4px 8px;\n}`}
+                />
               </article>
 
               {/* Key Points */}

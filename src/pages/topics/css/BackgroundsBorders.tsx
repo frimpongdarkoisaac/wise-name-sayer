@@ -5,6 +5,7 @@ import SEO from "@/components/seo/SEO";
 import LayoutComponent from "@/components/layout/Layout";
 import TopicSidebar from "@/components/guide/TopicSidebar";
 import { cssTopics } from "@/data/cssTopics";
+import CodeEditor from "@/components/code-editor/CodeEditor";
 
 const BackgroundsBorders = () => {
   return (
@@ -329,6 +330,16 @@ const BackgroundsBorders = () => {
                   <div className="h-20 bg-card rounded-lg shadow-lg flex items-center justify-center text-xs">large</div>
                   <div className="h-20 bg-card rounded-lg shadow-2xl flex items-center justify-center text-xs">2xl</div>
                 </div>
+              </article>
+
+              {/* Try It Yourself */}
+              <article>
+                <h2 className="text-2xl font-bold mb-4">Try It Yourself</h2>
+                <CodeEditor
+                  title="Backgrounds & Borders - Live Editor"
+                  initialHtml={`<div class="gradient-box">Gradient</div>\n<div class="rounded-box">Rounded</div>\n<div class="shadow-box">Shadow</div>`}
+                  initialCss={`.gradient-box {\n  background: linear-gradient(135deg, #667eea, #764ba2);\n  color: white;\n  padding: 20px;\n  margin: 10px;\n  text-align: center;\n  border-radius: 8px;\n}\n\n.rounded-box {\n  background: #3498db;\n  color: white;\n  padding: 20px;\n  margin: 10px;\n  text-align: center;\n  border-radius: 50px;\n}\n\n.shadow-box {\n  background: white;\n  padding: 20px;\n  margin: 10px;\n  text-align: center;\n  border-radius: 8px;\n  box-shadow: 0 10px 30px rgba(0,0,0,0.2);\n}`}
+                />
               </article>
 
               {/* Key Points */}

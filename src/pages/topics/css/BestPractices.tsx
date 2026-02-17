@@ -5,6 +5,7 @@ import SEO from "@/components/seo/SEO";
 import LayoutComponent from "@/components/layout/Layout";
 import TopicSidebar from "@/components/guide/TopicSidebar";
 import { cssTopics } from "@/data/cssTopics";
+import CodeEditor from "@/components/code-editor/CodeEditor";
 
 const BestPractices = () => {
   return (
@@ -399,6 +400,17 @@ body div.container ul.nav li a.active { }
                     </ul>
                   </div>
                 </div>
+              </article>
+
+              {/* Try It Yourself */}
+              <article>
+                <h2 className="text-2xl font-bold mb-4">Try It Yourself</h2>
+                <p className="text-muted-foreground mb-4">Practice using CSS variables and BEM naming:</p>
+                <CodeEditor
+                  title="Best Practices - Live Editor"
+                  initialHtml={`<div class="card card--featured">\n  <h2 class="card__title">Featured Card</h2>\n  <p class="card__content">Using BEM naming and CSS variables.</p>\n  <button class="button button--primary">Learn More</button>\n</div>`}
+                  initialCss={`:root {\n  --color-primary: #3b82f6;\n  --color-text: #1f2937;\n  --radius: 8px;\n  --space: 1rem;\n}\n\n.card {\n  background: white;\n  border-radius: var(--radius);\n  padding: var(--space);\n  border: 1px solid #e5e7eb;\n}\n\n.card--featured {\n  border-color: var(--color-primary);\n}\n\n.card__title {\n  color: var(--color-text);\n  margin-bottom: var(--space);\n}\n\n.card__content {\n  color: #6b7280;\n}\n\n.button {\n  padding: 8px 16px;\n  border: none;\n  border-radius: var(--radius);\n  cursor: pointer;\n  margin-top: var(--space);\n}\n\n.button--primary {\n  background: var(--color-primary);\n  color: white;\n}`}
+                />
               </article>
 
               {/* Key Points */}

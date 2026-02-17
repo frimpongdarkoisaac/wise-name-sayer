@@ -5,6 +5,7 @@ import SEO from "@/components/seo/SEO";
 import LayoutComponent from "@/components/layout/Layout";
 import TopicSidebar from "@/components/guide/TopicSidebar";
 import { htmlTopics } from "@/data/htmlTopics";
+import CodeEditor from "@/components/code-editor/CodeEditor";
 
 const Lists = () => {
   return (
@@ -207,6 +208,16 @@ const Lists = () => {
 </ul>`}</code>
                   </pre>
                 </div>
+              </article>
+
+              {/* Try It Yourself */}
+              <article>
+                <h2 className="text-2xl font-bold mb-4">Try It Yourself</h2>
+                <CodeEditor
+                  title="HTML Lists - Live Editor"
+                  initialHtml={`<h3>Shopping List</h3>\n<ul>\n  <li>Apples</li>\n  <li>Bread</li>\n  <li>Milk</li>\n</ul>\n\n<h3>Recipe Steps</h3>\n<ol>\n  <li>Preheat oven</li>\n  <li>Mix ingredients</li>\n  <li>Bake for 25 min</li>\n</ol>`}
+                  initialCss={`body { font-family: sans-serif; padding: 10px; }\nh3 { color: #2c3e50; }\nul { list-style-type: square; }\nol { list-style-type: upper-roman; }\nli { margin: 4px 0; }`}
+                />
               </article>
 
               {/* Key Points */}
