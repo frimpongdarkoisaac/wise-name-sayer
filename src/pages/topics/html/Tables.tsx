@@ -5,6 +5,7 @@ import SEO from "@/components/seo/SEO";
 import LayoutComponent from "@/components/layout/Layout";
 import TopicSidebar from "@/components/guide/TopicSidebar";
 import { htmlTopics } from "@/data/htmlTopics";
+import CodeEditor from "@/components/code-editor/CodeEditor";
 
 const Tables = () => {
   return (
@@ -319,6 +320,16 @@ const Tables = () => {
                   </ul>
                 </div>
               </div>
+            </article>
+
+            {/* Try It Yourself */}
+            <article>
+              <h2 className="text-2xl font-bold mb-4">Try It Yourself</h2>
+              <CodeEditor
+                title="HTML Tables - Live Editor"
+                initialHtml={`<table>\n  <caption>Student Grades</caption>\n  <thead>\n    <tr>\n      <th>Name</th>\n      <th>Math</th>\n      <th>Science</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>Alice</td>\n      <td>95</td>\n      <td>88</td>\n    </tr>\n    <tr>\n      <td>Bob</td>\n      <td>82</td>\n      <td>91</td>\n    </tr>\n  </tbody>\n</table>`}
+                initialCss={`table {\n  border-collapse: collapse;\n  width: 100%;\n}\nth, td {\n  border: 1px solid #ddd;\n  padding: 8px;\n  text-align: left;\n}\nth {\n  background: #3498db;\n  color: white;\n}\ntr:nth-child(even) {\n  background: #f2f2f2;\n}\ncaption {\n  font-weight: bold;\n  margin-bottom: 8px;\n}`}
+              />
             </article>
 
             {/* Key Points */}

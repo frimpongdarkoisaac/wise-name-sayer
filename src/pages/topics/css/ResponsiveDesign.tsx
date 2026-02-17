@@ -5,6 +5,7 @@ import SEO from "@/components/seo/SEO";
 import LayoutComponent from "@/components/layout/Layout";
 import TopicSidebar from "@/components/guide/TopicSidebar";
 import { cssTopics } from "@/data/cssTopics";
+import CodeEditor from "@/components/code-editor/CodeEditor";
 
 const ResponsiveDesign = () => {
   return (
@@ -326,6 +327,16 @@ img {
                     </code>
                   </div>
                 </div>
+              </article>
+
+              {/* Try It Yourself */}
+              <article>
+                <h2 className="text-2xl font-bold mb-4">Try It Yourself</h2>
+                <CodeEditor
+                  title="Responsive Design - Live Editor"
+                  initialHtml={`<div class="container">\n  <div class="card">Card 1</div>\n  <div class="card">Card 2</div>\n  <div class="card">Card 3</div>\n</div>`}
+                  initialCss={`.container {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));\n  gap: 16px;\n  padding: 16px;\n}\n\n.card {\n  background: #3498db;\n  color: white;\n  padding: 20px;\n  text-align: center;\n  border-radius: 8px;\n  font-size: clamp(0.8rem, 2vw, 1.2rem);\n}`}
+                />
               </article>
 
               {/* Key Points */}

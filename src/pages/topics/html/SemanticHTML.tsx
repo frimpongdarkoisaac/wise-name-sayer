@@ -5,6 +5,7 @@ import SEO from "@/components/seo/SEO";
 import LayoutComponent from "@/components/layout/Layout";
 import TopicSidebar from "@/components/guide/TopicSidebar";
 import { htmlTopics } from "@/data/htmlTopics";
+import CodeEditor from "@/components/code-editor/CodeEditor";
 
 const SemanticHTML = () => {
   return (
@@ -346,6 +347,16 @@ const SemanticHTML = () => {
 </html>`}</code>
                 </pre>
               </div>
+            </article>
+
+            {/* Try It Yourself */}
+            <article>
+              <h2 className="text-2xl font-bold mb-4">Try It Yourself</h2>
+              <CodeEditor
+                title="Semantic HTML - Live Editor"
+                initialHtml={`<header>\n  <h1>My Blog</h1>\n  <nav>\n    <a href="#">Home</a> |\n    <a href="#">About</a> |\n    <a href="#">Contact</a>\n  </nav>\n</header>\n\n<main>\n  <article>\n    <h2>My First Post</h2>\n    <p>Published on <time datetime="2024-01-15">Jan 15, 2024</time></p>\n    <p>This is a blog post using semantic HTML elements.</p>\n  </article>\n\n  <aside>\n    <h3>Related Links</h3>\n    <ul>\n      <li><a href="#">HTML Guide</a></li>\n      <li><a href="#">CSS Guide</a></li>\n    </ul>\n  </aside>\n</main>\n\n<footer>\n  <p>&copy; 2024 My Blog</p>\n</footer>`}
+                initialCss={`body { font-family: sans-serif; margin: 0; }\nheader {\n  background: #2c3e50;\n  color: white;\n  padding: 16px;\n}\nnav a { color: #ecf0f1; text-decoration: none; }\nmain { display: flex; gap: 20px; padding: 16px; }\narticle { flex: 2; }\naside {\n  flex: 1;\n  background: #f8f9fa;\n  padding: 12px;\n  border-radius: 8px;\n}\nfooter {\n  background: #34495e;\n  color: white;\n  text-align: center;\n  padding: 12px;\n}`}
+              />
             </article>
 
             {/* Key Points */}

@@ -5,6 +5,7 @@ import SEO from "@/components/seo/SEO";
 import LayoutComponent from "@/components/layout/Layout";
 import TopicSidebar from "@/components/guide/TopicSidebar";
 import { cssTopics } from "@/data/cssTopics";
+import CodeEditor from "@/components/code-editor/CodeEditor";
 
 const StylingText = () => {
   return (
@@ -324,6 +325,16 @@ h1 {
 .nowrap { white-space: nowrap; }`}</code>
                   </pre>
                 </div>
+              </article>
+
+              {/* Try It Yourself */}
+              <article>
+                <h2 className="text-2xl font-bold mb-4">Try It Yourself</h2>
+                <CodeEditor
+                  title="Text Styling - Live Editor"
+                  initialHtml={`<h1>Beautiful Typography</h1>\n<p class="intro">This is an introductory paragraph with custom styling.</p>\n<p class="fancy">This text has decorative effects applied.</p>\n<p class="spaced">THIS TEXT HAS LETTER SPACING.</p>`}
+                  initialCss={`h1 {\n  font-family: Georgia, serif;\n  color: #2c3e50;\n  font-size: 2rem;\n  text-shadow: 1px 1px 2px rgba(0,0,0,0.1);\n}\n\n.intro {\n  font-size: 1.2rem;\n  line-height: 1.8;\n  color: #555;\n}\n\n.fancy {\n  text-decoration: underline wavy #e74c3c;\n  font-style: italic;\n}\n\n.spaced {\n  letter-spacing: 3px;\n  text-transform: uppercase;\n  font-weight: bold;\n}`}
+                />
               </article>
 
               {/* Key Points */}

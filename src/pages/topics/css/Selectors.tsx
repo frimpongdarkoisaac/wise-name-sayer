@@ -5,6 +5,7 @@ import SEO from "@/components/seo/SEO";
 import LayoutComponent from "@/components/layout/Layout";
 import TopicSidebar from "@/components/guide/TopicSidebar";
 import { cssTopics } from "@/data/cssTopics";
+import CodeEditor from "@/components/code-editor/CodeEditor";
 
 const Selectors = () => {
   return (
@@ -336,6 +337,16 @@ p::first-letter {
 }`}</code>
                   </pre>
                 </div>
+              </article>
+
+              {/* Try It Yourself */}
+              <article>
+                <h2 className="text-2xl font-bold mb-4">Try It Yourself</h2>
+                <CodeEditor
+                  title="CSS Selectors - Live Editor"
+                  initialHtml={`<h1>Main Title</h1>\n<p class="intro">This has class "intro".</p>\n<p id="special">This has id "special".</p>\n<ul>\n  <li>First item</li>\n  <li>Second item</li>\n  <li>Third item</li>\n</ul>\n<a href="#">Hover over me!</a>`}
+                  initialCss={`h1 {\n  color: navy;\n}\n\n.intro {\n  font-size: 1.2rem;\n  color: #555;\n}\n\n#special {\n  background-color: lightyellow;\n  padding: 8px;\n}\n\nli:first-child {\n  font-weight: bold;\n}\n\na:hover {\n  color: red;\n  text-decoration: underline;\n}`}
+                />
               </article>
 
               {/* Key Points */}

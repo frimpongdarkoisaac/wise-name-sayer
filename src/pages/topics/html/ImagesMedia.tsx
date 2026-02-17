@@ -5,6 +5,7 @@ import SEO from "@/components/seo/SEO";
 import LayoutComponent from "@/components/layout/Layout";
 import TopicSidebar from "@/components/guide/TopicSidebar";
 import { htmlTopics } from "@/data/htmlTopics";
+import CodeEditor from "@/components/code-editor/CodeEditor";
 
 const ImagesMedia = () => {
   return (
@@ -211,6 +212,16 @@ const ImagesMedia = () => {
 </audio>`}</code>
                   </pre>
                 </div>
+              </article>
+
+              {/* Try It Yourself */}
+              <article>
+                <h2 className="text-2xl font-bold mb-4">Try It Yourself</h2>
+                <CodeEditor
+                  title="Images & Media - Live Editor"
+                  initialHtml={`<figure>\n  <img src="https://via.placeholder.com/300x200/3498db/ffffff?text=Hello+World" \n       alt="Sample image" \n       width="300">\n  <figcaption>A sample placeholder image</figcaption>\n</figure>`}
+                  initialCss={`body { font-family: sans-serif; padding: 10px; }\nfigure {\n  text-align: center;\n  margin: 0;\n}\nimg {\n  border-radius: 8px;\n  box-shadow: 0 4px 12px rgba(0,0,0,0.15);\n}\nfigcaption {\n  margin-top: 8px;\n  color: #666;\n  font-style: italic;\n}`}
+                />
               </article>
 
               {/* Key Points */}

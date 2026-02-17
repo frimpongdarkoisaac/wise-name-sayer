@@ -5,6 +5,7 @@ import SEO from "@/components/seo/SEO";
 import LayoutComponent from "@/components/layout/Layout";
 import TopicSidebar from "@/components/guide/TopicSidebar";
 import { htmlTopics } from "@/data/htmlTopics";
+import CodeEditor from "@/components/code-editor/CodeEditor";
 
 const Forms = () => {
   return (
@@ -334,6 +335,16 @@ const Forms = () => {
 <input type="button" value="Click">`}</code>
                 </pre>
               </div>
+            </article>
+
+            {/* Try It Yourself */}
+            <article>
+              <h2 className="text-2xl font-bold mb-4">Try It Yourself</h2>
+              <CodeEditor
+                title="HTML Forms - Live Editor"
+                initialHtml={`<form>\n  <label for="name">Name:</label><br>\n  <input type="text" id="name" placeholder="Your name" required><br><br>\n\n  <label for="email">Email:</label><br>\n  <input type="email" id="email" placeholder="email@example.com"><br><br>\n\n  <label for="color">Favorite Color:</label><br>\n  <input type="color" id="color" value="#3498db"><br><br>\n\n  <label>\n    <input type="checkbox" checked> Subscribe to newsletter\n  </label><br><br>\n\n  <button type="button" onclick="alert('Form submitted!')">Submit</button>\n</form>`}
+                initialCss={`body { font-family: sans-serif; padding: 10px; }\nlabel { font-weight: bold; color: #2c3e50; }\ninput[type="text"], input[type="email"] {\n  padding: 8px;\n  border: 1px solid #ddd;\n  border-radius: 4px;\n  width: 200px;\n}\nbutton {\n  background: #3498db;\n  color: white;\n  padding: 10px 20px;\n  border: none;\n  border-radius: 4px;\n  cursor: pointer;\n}\nbutton:hover { background: #2980b9; }`}
+              />
             </article>
 
             {/* Key Points */}
