@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Code2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ThemeToggle from "@/components/theme/ThemeToggle";
+import AuthControls from "@/components/auth/AuthControls";
 
 const navLinks = [
   { name: "Home", path: "/" },
@@ -31,7 +32,7 @@ const Navigation = () => {
             </span>
           </Link>
 
-          <div className="hidden md:flex items-center gap-1">
+          <div className="hidden lg:flex items-center gap-1">
             <ul className="flex items-center gap-1">
               {navLinks.map((link) => (
                 <li key={link.path}>
@@ -49,9 +50,10 @@ const Navigation = () => {
               ))}
             </ul>
             <ThemeToggle />
+            <div className="ml-2"><AuthControls /></div>
           </div>
 
-          <div className="flex items-center gap-2 md:hidden">
+          <div className="flex items-center gap-2 lg:hidden">
             <ThemeToggle />
             <Button
               variant="ghost"
@@ -65,7 +67,7 @@ const Navigation = () => {
         </div>
 
         {isOpen && (
-          <div className="md:hidden py-4 border-t border-border animate-fade-in">
+          <div className="lg:hidden py-4 border-t border-border animate-fade-in">
             <ul className="flex flex-col gap-2">
               {navLinks.map((link) => (
                 <li key={link.path}>
@@ -83,6 +85,7 @@ const Navigation = () => {
                 </li>
               ))}
             </ul>
+            <div className="mt-4 px-4"><AuthControls onNavigate={() => setIsOpen(false)} /></div>
           </div>
         )}
       </div>
